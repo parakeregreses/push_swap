@@ -1,21 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   print_both_lst.c                                   :+:      :+:    :+:   */
+/*   print_both_lstint.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 00:47:00 by jlaineb           #+#    #+#             */
-/*   Updated: 2024/12/09 22:04:10 by jlaineb          ###   ########.fr       */
+/*   Updated: 2024/12/10 23:36:04 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "push_swap.h"
 #include <stdio.h>
 
-void	print_lst(t_list *lst);
+void	print_lstint(t_listint *lst);
 
-void	print_both_lst(t_list *pilea, t_list *pileb)
+void	print_both_lstint(t_listint *pilea, t_listint *pileb)
 {
 	if (pilea == NULL && pileb == NULL)
 	{
@@ -25,21 +25,37 @@ void	print_both_lst(t_list *pilea, t_list *pileb)
 	if (pilea == NULL)
 	{	
 		printf("a = NULL\nb\n");
-		print_lst(pileb);
+		print_lstint(pileb);
 		return;
 	}
 	if (pileb == NULL)
 	{	
 		printf("b = NULL\na\n");
-		print_lst(pilea);
+		print_lstint(pilea);
 		return;
 	}
 	printf("a	b\n");
 	while ((*pilea).next != NULL && (*pileb).next != NULL)
 	{
-		printf("%s	%s\n", (char *) pilea->content, (char *) pileb->content);
+		printf("%d	%d\n", pilea->content, pileb->content);
 		pilea = (*pilea).next;
 		pileb = (*pileb).next;
 	}
-	printf("%s	%s\n", (char *) pilea->content, (char *) pileb->content);
+	printf("%d	%d\n", pilea->content, pileb->content);
+	if ((*pilea).next == NULL)
+	{
+		while ((*pileb).next != NULL)
+		{
+			pileb = (*pileb).next;
+			printf(" 	%d\n", pileb->content);
+		}
+	}
+	if ((*pileb).next == NULL)
+	{
+		while ((*pilea).next != NULL)
+		{
+			pilea = (*pilea).next;
+			printf("%d\n", pilea->content);
+		}
+	}
 }

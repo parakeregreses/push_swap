@@ -6,35 +6,29 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 00:48:18 by jlaineb           #+#    #+#             */
-/*   Updated: 2024/12/10 21:27:06 by jlaineb          ###   ########.fr       */
+/*   Updated: 2024/12/10 23:54:40 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include "libft.h"
 
-void	print_lst(t_list *lst);
-void	print_both_lst(t_list *pilea, t_list *pileb);
-
-void	f_plus2(void *content)
+void	f_plus2(int content)
 {
-	int	*cont;
-
-	cont = (int *)content;
-	*cont = *cont + 2;
+	content = content + 2;
 }
 
 int	main(int argc, char **argv)
 {
-	int		i;
-	t_list	*pilea;
-	t_list	*pileb;
+	int			i;
+	t_listint	*pilea;
+	t_listint	*pileb;
 
 	if (argc == 1)
 		return (0);
 	i = 1;
-	pilea = ft_lstnew(argv[1]);
-	pileb = ft_lstnew("a");
+	pilea = ft_lstintnew(atoi(argv[1]));
+	pileb = ft_lstintnew(i);
 	while (i < argc)
 	{
 		if (ft_ps_parsing(argv[i], pilea) == 0)
@@ -42,12 +36,12 @@ int	main(int argc, char **argv)
 		i++;
 		if (i < argc)
 		{
-			ft_lstadd_back(&pilea, ft_lstnew(argv[i]));
-			ft_lstadd_back(&pileb, ft_lstnew(&i));
+			ft_lstintadd_back(&pilea, ft_lstintnew(atoi(argv[i])));
+			ft_lstintadd_back(&pileb, ft_lstintnew(i + 7));
 		}
 	}
-	print_lst_str(pilea);
-	// print_both_lst
-	// print_both_lst(pilea, pileb);
+	print_both_lstint(pilea, pileb);
+	ft_pb(pilea, pileb);
+	print_both_lstint(pilea, pileb);
 	return (0);
 }

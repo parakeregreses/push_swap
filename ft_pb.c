@@ -6,26 +6,27 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 00:49:35 by jlaineb           #+#    #+#             */
-/*   Updated: 2024/12/04 01:16:56 by jlaineb          ###   ########.fr       */
+/*   Updated: 2024/12/10 23:52:39 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ft_pb(t_list **pilea, t_list **pileb)
+void	ft_pb(t_listint *pilea, t_listint *pileb)
 {
-	t_list	*elem1a;
-	if (*pilea != NULL)
+	t_listint	*elem1a;
+
+	if (pilea != NULL)
 	{
-		if (*pileb == NULL)
+		if (pileb == NULL)
 		{
-			*pileb = ft_lstnew((*pilea)->content);
-			elem1a = *pilea;
-			*pilea = (*pilea)->next;
-			ft_lstdelone(elem1a, NULL);
+			pileb = ft_lstintnew(pilea->content);
+			elem1a = pilea;
+			pilea = pilea->next;
+			ft_lstintdelone(elem1a, NULL);
 		}
 		else
-			ft_lstadd_front(pileb, *pilea);
+			ft_lstintadd_front(pileb, pilea);
 	}
 	write(1, "pb\n", 3);
 }

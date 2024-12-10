@@ -1,25 +1,23 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_lstintnew.c                                     :+:      :+:    :+:   */
+/*   ft_lstintdelone.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/10 21:58:37 by jlaineb           #+#    #+#             */
-/*   Updated: 2024/12/10 21:59:47 by jlaineb          ###   ########.fr       */
+/*   Created: 2024/12/10 22:37:05 by jlaineb           #+#    #+#             */
+/*   Updated: 2024/12/10 22:37:14 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-t_listint	*ft_lstintnew(int content)
+void	ft_lstintdelone(t_listint *lst, void (*del)(int))
 {
-	t_listint	*elem;
-
-	elem = malloc(sizeof(t_listint));
-	if (!(elem))
-		return (NULL);
-	(*elem).content = content;
-	(*elem).next = NULL;
-	return (elem);
+	if (lst != NULL)
+	{
+		if (del != NULL)
+			del((*lst).content);
+		free(lst);
+	}
 }
