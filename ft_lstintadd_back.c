@@ -1,29 +1,31 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   is_in_lst.c                                        :+:      :+:    :+:   */
+/*   ft_lstintadd_back.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/04 00:10:43 by jlaineb           #+#    #+#             */
-/*   Updated: 2024/12/04 00:11:31 by jlaineb          ###   ########.fr       */
+/*   Created: 2024/12/10 22:01:37 by jlaineb           #+#    #+#             */
+/*   Updated: 2024/12/10 22:03:54 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	is_in_lst(void *s, t_list *lst)
+void	ft_lstintadd_back(t_listint **lst, t_listint *new)
 {
-	if (lst == NULL)
-		return (1);
-	while ((*lst).next != NULL)
+	t_listint	*last;
+
+	if (lst != NULL && new != NULL)
 	{
-		if (!ft_strcmp(lst->content, s))
+		if (*lst == NULL)
 		{
-			write(1, "Error\n", 6);
-			return (0);
+			*lst = new;
 		}
-		lst = (*lst).next;
+		else
+		{
+			last = ft_lstintlast(*lst);
+			(*last).next = new;
+		}
 	}
-	return (1);
 }

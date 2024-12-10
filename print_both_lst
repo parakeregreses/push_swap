@@ -1,0 +1,45 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   print_both_lst.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/12/04 00:47:00 by jlaineb           #+#    #+#             */
+/*   Updated: 2024/12/09 22:04:10 by jlaineb          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+#include <stdio.h>
+
+void	print_lst(t_list *lst);
+
+void	print_both_lst(t_list *pilea, t_list *pileb)
+{
+	if (pilea == NULL && pileb == NULL)
+	{
+		printf("both lists NULL\n");
+		return;
+	}
+	if (pilea == NULL)
+	{	
+		printf("a = NULL\nb\n");
+		print_lst(pileb);
+		return;
+	}
+	if (pileb == NULL)
+	{	
+		printf("b = NULL\na\n");
+		print_lst(pilea);
+		return;
+	}
+	printf("a	b\n");
+	while ((*pilea).next != NULL && (*pileb).next != NULL)
+	{
+		printf("%s	%s\n", (char *) pilea->content, (char *) pileb->content);
+		pilea = (*pilea).next;
+		pileb = (*pileb).next;
+	}
+	printf("%s	%s\n", (char *) pilea->content, (char *) pileb->content);
+}

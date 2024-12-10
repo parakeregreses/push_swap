@@ -1,29 +1,29 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   print_lst.c                                        :+:      :+:    :+:   */
+/*   print_lst_int.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 00:47:00 by jlaineb           #+#    #+#             */
-/*   Updated: 2024/12/04 01:13:23 by jlaineb          ###   ########.fr       */
+/*   Updated: 2024/12/10 22:03:19 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "push_swap.h"
 #include <stdio.h>
 
-void	print_lst(t_list *lst)
+void	print_lstint(t_listint *lst)
 {
 	if (lst == NULL)
-		printf("NULL");
+		printf("NULL\n");
 	if (lst != NULL)
 	{
 		while ((*lst).next != NULL)
 		{
-			printf("%s\n", (char *) lst->content);
+			printf("%d\n", lst->content);
 			lst = (*lst).next;
 		}
-		printf("%s\n", (char *) lst->content);
+		printf("%d\n", lst->content);
 	}
 }
