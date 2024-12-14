@@ -1,25 +1,29 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_pa.c                                            :+:      :+:    :+:   */
+/*   ft_rra.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/04 00:49:35 by jlaineb           #+#    #+#             */
-/*   Updated: 2024/12/10 22:35:17 by jlaineb          ###   ########.fr       */
+/*   Created: 2024/12/14 00:28:57 by jlaineb           #+#    #+#             */
+/*   Updated: 2024/12/14 00:44:58 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ft_pa(t_listint *pilea, t_listint *pileb)
+void	ft_rra(t_listint **pile)
 {
-	if (pileb != NULL)
-	{
-		if (pilea == NULL)
-			pilea = ft_lstintnew(pileb->content);
-		// else
-		// 	ft_lstintadd_front(&pilea, pileb);
-	}
-	write(1, "pa\n", 3);
+	t_listint	*lastelem;
+	// t_listint	*firstelem;
+
+	if (pile == NULL)
+		return ;
+	lastelem = ft_lstintlast(*pile);
+	// firstelem = *pile;
+	while ((*pile)->next->next != NULL)
+		*pile = (*pile)->next;
+	(*pile)->next = NULL;
+	ft_lstintadd_front(pile, lastelem);
+	write(1, "rra\n", 4); 
 }

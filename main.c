@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 00:48:18 by jlaineb           #+#    #+#             */
-/*   Updated: 2024/12/10 23:54:40 by jlaineb          ###   ########.fr       */
+/*   Updated: 2024/12/14 00:35:25 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,9 @@ int	main(int argc, char **argv)
 		}
 	}
 	print_both_lstint(pilea, pileb);
-	ft_pb(pilea, pileb);
+	ft_rra(&pilea);
 	print_both_lstint(pilea, pileb);
+	ft_lstintclear(&pilea, NULL);
+	ft_lstintclear(&pileb, NULL);
 	return (0);
 }

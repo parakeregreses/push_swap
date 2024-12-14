@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 00:11:46 by jlaineb           #+#    #+#             */
-/*   Updated: 2024/12/10 23:53:43 by jlaineb          ###   ########.fr       */
+/*   Updated: 2024/12/14 00:35:03 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ int		is_in_lstint(int i, t_listint *lst);
 void	ft_sa(t_listint *pilea);
 void	ft_sb(t_listint *pileb);
 void	ft_ss(t_listint *pilea, t_listint *pileb);
-void	ft_pa(t_listint *pilea, t_listint *pileb);
+void	ft_pa(t_listint **pileb, t_listint **pilea);
 void	ft_pb(t_listint **pilea, t_listint **pileb);
 
 void		print_lstint(t_listint *lst);
@@ -40,6 +40,12 @@ t_listint	*ft_lstintlast(t_listint *lst);
 void		ft_lstintadd_back(t_listint **lst, t_listint *new);
 int			ft_lstintsize(t_listint *lst);
 void		ft_lstintdelone(t_listint *lst, void (*del)(int));
-void		ft_lstintadd_front(t_listint *lst, t_listint *new);
+void		ft_lstintadd_front(t_listint **lst, t_listint *new);
+void		print_both_lstint(t_listint *pilea, t_listint *pileb);
+void		ft_lstintclear(t_listint **lst, void (*del)(int));
+void		ft_ra(t_listint **pile);
+void		ft_rb(t_listint **pile);
+void		ft_rr(t_listint **pilea, t_listint **pileb);
+void		ft_rra(t_listint **pile);
 
 #endif

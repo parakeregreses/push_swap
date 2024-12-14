@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 00:11:46 by jlaineb           #+#    #+#             */
-/*   Updated: 2024/12/10 22:48:31 by jlaineb          ###   ########.fr       */
+/*   Updated: 2024/12/14 00:10:06 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ int		is_in_lstint(int i, t_listint *lst);
 void	ft_sa(t_listint *pilea);
 void	ft_sb(t_listint *pileb);
 void	ft_ss(t_listint *pilea, t_listint *pileb);
-void	ft_pa(t_listint *pilea, t_listint *pileb);
+void	ft_pa(t_listint **pilea, t_listint **pileb);
 void	ft_pb(t_listint **pilea, t_listint **pileb);
 
 void		print_lstint(t_listint *lst);

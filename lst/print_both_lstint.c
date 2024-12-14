@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 00:47:00 by jlaineb           #+#    #+#             */
-/*   Updated: 2024/12/10 23:36:04 by jlaineb          ###   ########.fr       */
+/*   Updated: 2024/12/14 00:43:56 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,25 +15,8 @@
 
 void	print_lstint(t_listint *lst);
 
-void	print_both_lstint(t_listint *pilea, t_listint *pileb)
+static void	print_both(t_listint *pilea, t_listint *pileb)
 {
-	if (pilea == NULL && pileb == NULL)
-	{
-		printf("both lists NULL\n");
-		return;
-	}
-	if (pilea == NULL)
-	{	
-		printf("a = NULL\nb\n");
-		print_lstint(pileb);
-		return;
-	}
-	if (pileb == NULL)
-	{	
-		printf("b = NULL\na\n");
-		print_lstint(pilea);
-		return;
-	}
 	printf("a	b\n");
 	while ((*pilea).next != NULL && (*pileb).next != NULL)
 	{
@@ -58,4 +41,27 @@ void	print_both_lstint(t_listint *pilea, t_listint *pileb)
 			printf("%d\n", pilea->content);
 		}
 	}
+}
+
+void	print_both_lstint(t_listint *pilea, t_listint *pileb)
+{
+	if (pilea == NULL && pileb == NULL)
+	{
+		printf("both lists NULL\n");
+		return ;
+	}
+	if (pilea == NULL)
+	{
+		printf("a = NULL\nb\n");
+		print_lstint(pileb);
+		return ;
+	}
+	if (pileb == NULL)
+	{
+		printf("b = NULL\na\n");
+		print_lstint(pilea);
+		return ;
+	}
+	else
+		return (print_both(pilea, pileb));
 }
