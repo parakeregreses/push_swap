@@ -6,17 +6,12 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 00:48:18 by jlaineb           #+#    #+#             */
-/*   Updated: 2024/12/14 00:35:25 by jlaineb          ###   ########.fr       */
+/*   Updated: 2024/12/14 23:19:35 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include "libft.h"
-
-void	f_plus2(int content)
-{
-	content = content + 2;
-}
 
 int	main(int argc, char **argv)
 {
@@ -41,7 +36,7 @@ int	main(int argc, char **argv)
 		}
 	}
 	print_both_lstint(pilea, pileb);
-	ft_rra(&pilea);
+	ft_rrr(&pilea, &pileb);
 	print_both_lstint(pilea, pileb);
 	ft_lstintclear(&pilea, NULL);
 	ft_lstintclear(&pileb, NULL);
