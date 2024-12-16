@@ -6,12 +6,14 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 00:48:18 by jlaineb           #+#    #+#             */
-/*   Updated: 2024/12/14 23:19:35 by jlaineb          ###   ########.fr       */
+/*   Updated: 2024/12/16 21:28:02 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include "libft.h"
+
+void	ft_radix2(t_listint **pilea, t_listint **pileb);
 
 int	main(int argc, char **argv)
 {
@@ -23,20 +25,17 @@ int	main(int argc, char **argv)
 		return (0);
 	i = 1;
 	pilea = ft_lstintnew(atoi(argv[1]));
-	pileb = ft_lstintnew(i);
+	pileb = NULL;
 	while (i < argc)
 	{
 		if (ft_ps_parsing(argv[i], pilea) == 0)
 			return (0);
 		i++;
 		if (i < argc)
-		{
 			ft_lstintadd_back(&pilea, ft_lstintnew(atoi(argv[i])));
-			ft_lstintadd_back(&pileb, ft_lstintnew(i + 7));
-		}
 	}
 	print_both_lstint(pilea, pileb);
-	ft_rrr(&pilea, &pileb);
+	ft_radix2(&pilea, &pileb);
 	print_both_lstint(pilea, pileb);
 	ft_lstintclear(&pilea, NULL);
 	ft_lstintclear(&pileb, NULL);

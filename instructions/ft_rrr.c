@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/14 23:10:28 by jlaineb           #+#    #+#             */
-/*   Updated: 2024/12/14 23:20:28 by jlaineb          ###   ########.fr       */
+/*   Updated: 2024/12/16 21:19:23 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ void	ft_rrr(t_listint **pilea, t_listint **pileb)
 	t_listint	*lastelem;
 	t_listint	*firstelem;
 
-	if (pilea == NULL || pileb == NULL)
+	if (pilea == NULL || pileb == NULL || *pilea == NULL || *pileb == NULL)
 		return ;
 	lastelem = ft_lstintlast(*pilea);
 	firstelem = *pilea;
