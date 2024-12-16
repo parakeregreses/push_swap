@@ -6,24 +6,27 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/16 20:51:31 by jlaineb           #+#    #+#             */
-/*   Updated: 2024/12/16 21:32:39 by jlaineb          ###   ########.fr       */
+/*   Updated: 2024/12/16 23:56:17 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ft_radix2(t_listint **pilea, t_listint **pileb)
+void	ft_radix2(t_listint **pileb, t_listint **pilea, int shift)
 {
-	while((*pilea)->next != NULL)
+	int	sizeb;
+	int	i;
+
+	sizeb = ft_lstintsize(*pileb);
+	i = 0;
+	while(i < sizeb)
 	{
-		if ((*pilea)->content & 0b1)
-		{
-			printf("pileacontent = %d\n", (*pilea)->content);
-			ft_pb(pilea, pileb);
-		}
+		if ((*pileb)->content & (0b1 << shift))
+			ft_pa(pileb, pilea);
 		else
-		{
-			
-			*pilea = (*pilea)->next;
+			ft_rb(pileb);
+		i++;
 	}
+	while(*pileb != NULL)
+		ft_pa(pileb, pilea);
 }

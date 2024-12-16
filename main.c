@@ -6,14 +6,12 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 00:48:18 by jlaineb           #+#    #+#             */
-/*   Updated: 2024/12/16 21:28:02 by jlaineb          ###   ########.fr       */
+/*   Updated: 2024/12/16 23:56:59 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include "libft.h"
-
-void	ft_radix2(t_listint **pilea, t_listint **pileb);
 
 int	main(int argc, char **argv)
 {
@@ -34,9 +32,16 @@ int	main(int argc, char **argv)
 		if (i < argc)
 			ft_lstintadd_back(&pilea, ft_lstintnew(atoi(argv[i])));
 	}
-	print_both_lstint(pilea, pileb);
-	ft_radix2(&pilea, &pileb);
-	print_both_lstint(pilea, pileb);
+	// print_both_lstint(pilea, pileb);
+	// printf("sorted = %d, reverse = %d\n", ft_is_sorted(pilea), ft_is_reverse_sorted(pilea));
+	i = 0;
+	while (!ft_is_sorted(pilea) && !ft_is_reverse_sorted(pilea))
+	{
+		ft_radix(&pilea, &pileb, i);
+		i++;
+		ft_radix2(&pileb, &pilea, i);
+	}		
+	// print_both_lstint(pilea, pileb);
 	ft_lstintclear(&pilea, NULL);
 	ft_lstintclear(&pileb, NULL);
 	return (0);
