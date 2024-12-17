@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 00:11:46 by jlaineb           #+#    #+#             */
-/*   Updated: 2024/12/16 23:56:34 by jlaineb          ###   ########.fr       */
+/*   Updated: 2024/12/17 07:01:09 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,7 @@ int			ft_is_sorted(t_listint *pilea);
 int			ft_is_reverse_sorted(t_listint *pilea);
 void		ft_backa(t_listint **pilea, t_listint **pileb);
 void		ft_radix2(t_listint **pileb, t_listint **pilea, int shift);
+int			ft_findmax(t_listint **pilea);
 
 void		print_lstint(t_listint *lst);
 void		print_both_lstint(t_listint *pilea, t_listint *pileb);
