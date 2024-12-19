@@ -1,29 +1,36 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_findmax.c                                       :+:      :+:    :+:   */
+/*   ft_normal.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/17 07:00:08 by jlaineb           #+#    #+#             */
-/*   Updated: 2024/12/17 07:02:22 by jlaineb          ###   ########.fr       */
+/*   Created: 2024/12/18 14:35:44 by jlaineb           #+#    #+#             */
+/*   Updated: 2024/12/19 12:42:13 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	ft_findmax(t_listint **pilea)
+t_listint	*ft_normal(t_listint **pile, int **tabint, int elem, int sizepile)
 {
-	int max;
+	int 		min;
+	int 		i;
+	t_listint	*front;
 
-	max = 0;
-	while ((*pilea)-> next != NULL)
+	front = *pile;
+	min = ft_findmin_not_normal(*pile, *tabint, elem);
+	i = 0;
+	while (i < sizepile)
 	{
-		if ((*pilea)->content > max)
-			max = (*pilea)->content;
-		*pilea = (*pilea)-> next;
+		if ((*pile)->content == min && !ft_is_in_tab(i, *tabint, elem))
+		{
+			(*pile)->content = elem;
+			(*tabint)[elem] = i;
+			return (front);
+		}
+		i++;
+		(*pile) = (*pile)->next;
 	}
-	if ((*pilea)->content > max)
-		max = (*pilea)->content;
-	return (max);
+	return(front);
 }

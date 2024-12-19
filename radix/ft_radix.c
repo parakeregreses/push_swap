@@ -1,0 +1,32 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_radix.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/12/16 20:51:31 by jlaineb           #+#    #+#             */
+/*   Updated: 2024/12/19 12:50:35 by jlaineb          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap.h"
+
+void	ft_radix(t_listint **pilea, t_listint **pileb, int shift)
+{
+	int	sizea;
+	int	i;
+
+	sizea = ft_lstintsize(*pilea);
+	i = 0;
+	while(i < sizea)
+	{
+		if ((*pilea)->content & (0b1 << shift))
+			ft_pb(pilea, pileb);
+		else
+			ft_ra(pilea);
+		i++;
+	}
+	while(*pileb != NULL)
+		ft_pa(pileb, pilea);
+}

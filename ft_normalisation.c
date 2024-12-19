@@ -1,0 +1,31 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_normalisation.c                                 :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/12/18 14:31:31 by jlaineb           #+#    #+#             */
+/*   Updated: 2024/12/19 12:42:06 by jlaineb          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap.h"
+
+void	ft_normalisation(t_listint **pile)
+{
+	int	elem;
+	int	sizepile;
+	int	*tabint;
+	int	**adr_tabint;
+
+	elem = 0;
+	sizepile = ft_lstintsize(*pile);
+	tabint = malloc(sizeof(int) * sizepile);
+	adr_tabint = &tabint;
+	while (elem < sizepile)
+	{
+		*pile = ft_normal(pile, adr_tabint, elem, sizepile);
+		elem++;
+	}
+}
