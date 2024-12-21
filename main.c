@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 00:48:18 by jlaineb           #+#    #+#             */
-/*   Updated: 2024/12/19 12:51:49 by jlaineb          ###   ########.fr       */
+/*   Updated: 2024/12/20 22:28:18 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,13 +32,13 @@ int	main(int argc, char **argv)
 		if (i < argc)
 			ft_lstintadd_back(&pilea, ft_lstintnew(atoi(argv[i])));
 	}
-	print_both_lstint(pilea, pileb);
 	ft_normalisation(&pilea);
-	while (!ft_is_sorted(pilea) && !ft_is_reverse_sorted(pilea))
+	i = 0;
+	while (!ft_is_sorted(pilea))
 	{
 		ft_radix(&pilea, &pileb, i);
 		i++;
-	}		
+	}
 	print_both_lstint(pilea, pileb);
 	ft_lstintclear(&pilea, NULL);
 	ft_lstintclear(&pileb, NULL);
