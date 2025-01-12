@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 00:11:46 by jlaineb           #+#    #+#             */
-/*   Updated: 2024/12/19 12:25:21 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/01/12 20:47:07 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,6 +57,9 @@ t_listint	*ft_normal(t_listint **pile, int **tabint, int j, int size);
 void		ft_normalisation(t_listint **pile);
 int			ft_is_in_tab(int number, int *tabint, int n);
 int 		ft_is_radix_sort(t_listint *pile, int shift);
+void		ft_sort3(t_listint **pilea);
+t_listint	**ft_sort3_v5(t_listint **pilea);
+void		ft_sort5(t_listint **pilea, t_listint **pileb);
 
 void		print_lstint(t_listint *lst);
 void		print_both_lstint(t_listint *pilea, t_listint *pileb);
