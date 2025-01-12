@@ -1,13 +1,45 @@
-SRCS = parsing/ft_intoverflow.c\
-parsing/ft_parsing_otherchar.c\
-parsing/ft_ps_parsing.c\
-parsing/is_in_lst.c\
+SRCS = ft_findmin_not_normal.c\
+ft_intoverflow.c\
+ft_is_in_tab.c\
+ft_is_sorted.c\
+ft_lstintadd_back.c\
+ft_lstintadd_front.c\
+ft_lstintclear.c\
+ft_lstintdelone.c\
+ft_lstintlast.c\
+ft_lstintnew.c\
+ft_lstintsize.c\
+ft_normal.c\
+ft_normalisation.c\
+ft_pa.c\
+ft_parse.c\
+ft_parsing_otherchar.c\
+ft_pb.c\
+ft_ps_parsing.c\
+ft_ra.c\
+ft_radix.c\
+ft_rb.c\
+ft_rr.c\
+ft_rra.c\
+ft_rrb.c\
+ft_rrr.c\
+ft_sa.c\
+ft_sb.c\
+ft_sort3.c\
+ft_sort3_v5.c\
+ft_sort5.c\
+ft_ss.c\
+is_in_lstint.c\
+main.c\
+print_both_lstint.c\
+print_lst_str.c\
+print_lstint.c
 
 OBJS = $(SRCS:.c=.o)
 
 INCLUDE = push_swap.h
 
-NAME = push_swap.a
+NAME = push_swap
 
 CC = cc
 
@@ -19,7 +51,7 @@ all : $(NAME)
 	$(CC) $(FLAGS) -c $< -o $(<:.c=.o)
 
 $(NAME) : $(OBJS) $(INCLUDE)
-	ar rcs $(NAME) $(OBJS)
+	$(CC) $(FLAGS) -o $(NAME) $(OBJS) libft.a
 
 clean : 
 	rm -rf $(OBJS)

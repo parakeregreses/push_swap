@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 21:03:42 by jlaineb           #+#    #+#             */
-/*   Updated: 2025/01/12 21:15:07 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/01/12 22:24:54 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,11 @@ int	ft_parse(t_listint **pilea, int argc, char **argv)
 		i++;
 		if (i < argc)
 			ft_lstintadd_back(pilea, ft_lstintnew(atoi(argv[i])));
+	}
+	if (ft_is_sorted(*pilea))
+	{
+		ft_lstintclear(pilea, NULL);
+		return (0);
 	}
 	return (1);
 }
