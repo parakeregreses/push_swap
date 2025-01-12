@@ -56,7 +56,7 @@ int			ft_findmin_not_normal(t_listint *pilea, int *tabint, int elem);
 t_listint	*ft_normal(t_listint **pile, int **tabint, int j, int size);
 void		ft_normalisation(t_listint **pile);
 int			ft_is_in_tab(int number, int *tabint, int n);
-int 		ft_is_radix_sort(t_listint **pile, int shift);
+int 		ft_is_radix_sort(t_listint *pile, int shift);
 
 void		print_lstint(t_listint *lst);
 void		print_both_lstint(t_listint *pilea, t_listint *pileb);

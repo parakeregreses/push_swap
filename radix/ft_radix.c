@@ -14,13 +14,18 @@
 
 void	ft_radix(t_listint **pilea, t_listint **pileb, int shift)
 {
+	printf("shift = %d\n", shift);
 	int	sizea;
 	int	i;
 
 	sizea = ft_lstintsize(*pilea);
 	i = 0;
 	while(i < sizea)
-	{
+	//  && !ft_is_radix_sort(*pilea, shift))
+	{		
+		if (ft_is_radix_sort(*pilea, shift))
+			// printf("shift = %d, i = %d, ft_is_radix_sort = 1\n", shift, i);
+			i = sizea;
 		if ((*pilea)->content & (0b1 << shift))
 			ft_ra(pilea);
 		else
