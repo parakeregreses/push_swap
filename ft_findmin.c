@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/18 14:09:02 by jlaineb           #+#    #+#             */
-/*   Updated: 2024/12/19 12:26:59 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/01/12 21:32:18 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int	ft_findmin_not_normal(t_listint *pilea, int *tabint, int elem)
 {
-	int min;
+	int	min;
 	int	i;
 
 	i = 0;

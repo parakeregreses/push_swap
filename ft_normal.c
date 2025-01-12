@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/18 14:35:44 by jlaineb           #+#    #+#             */
-/*   Updated: 2024/12/19 12:42:13 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/01/12 21:32:04 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 t_listint	*ft_normal(t_listint **pile, int **tabint, int elem, int sizepile)
 {
-	int 		min;
-	int 		i;
+	int			min;
+	int			i;
 	t_listint	*front;
 
 	front = *pile;
@@ -32,5 +32,5 @@ t_listint	*ft_normal(t_listint **pile, int **tabint, int elem, int sizepile)
 		i++;
 		(*pile) = (*pile)->next;
 	}
-	return(front);
+	return (front);
 }

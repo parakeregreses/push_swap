@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/12 20:14:09 by jlaineb           #+#    #+#             */
-/*   Updated: 2025/01/12 20:48:34 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/01/12 21:33:46 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,8 @@ void	ft_sort5(t_listint **pilea, t_listint **pileb)
 
 	i = 0;
 	while (i < 5 && ft_lstintsize(*pilea) > 3)
-	{		if ( (*pilea)->content == 0 || (*pilea)->content == 1)
+	{
+		if ((*pilea)->content == 0 || (*pilea)->content == 1)
 			ft_pb(pilea, pileb);
 		else
 			ft_ra(pilea);

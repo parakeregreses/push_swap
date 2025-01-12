@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/18 14:41:05 by jlaineb           #+#    #+#             */
-/*   Updated: 2024/12/19 12:42:22 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/01/12 21:32:41 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,8 @@
 
 int	ft_is_in_tab(int number, int *tabint, int n)
 {
-	int i;
+	int	i;
+
 	if (tabint == NULL)
 		return (0);
 	i = 0;

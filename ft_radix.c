@@ -1,19 +1,32 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_backa.c                                         :+:      :+:    :+:   */
+/*   ft_radix.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/16 23:44:49 by jlaineb           #+#    #+#             */
-/*   Updated: 2024/12/16 23:46:48 by jlaineb          ###   ########.fr       */
+/*   Created: 2024/12/16 20:51:31 by jlaineb           #+#    #+#             */
+/*   Updated: 2025/01/12 21:24:49 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ft_backa(t_listint **pilea, t_listint **pileb)
+void	ft_radix(t_listint **pilea, t_listint **pileb, int shift)
 {
+	int	sizea;
+	int	i;
+
+	sizea = ft_lstintsize(*pilea);
+	i = 0;
+	while (i < sizea)
+	{
+		if ((*pilea)->content & (0b1 << shift))
+			ft_ra(pilea);
+		else
+			ft_pb(pilea, pileb);
+		i++;
+	}
 	while (*pileb != NULL)
 		ft_pa(pileb, pilea);
 }
