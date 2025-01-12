@@ -32,14 +32,16 @@ int	main(int argc, char **argv)
 		if (i < argc)
 			ft_lstintadd_back(&pilea, ft_lstintnew(atoi(argv[i])));
 	}
-	ft_normalisation(&pilea);
-	i = 0;
-	while (!ft_is_sorted(pilea))
-	{
-		ft_radix(&pilea, &pileb, i);
-		i++;
-	}
-	print_both_lstint(pilea, pileb);
+	i = ft_is_radix_sort(&pilea, 1);
+	printf("is_radix_sort = %d", i);
+	// ft_normalisation(&pilea);
+	// i = 0;
+	// while (!ft_is_sorted(pilea))
+	// {
+	// 	ft_radix(&pilea, &pileb, i);
+	// 	i++;
+	// }
+	// print_both_lstint(pilea, pileb);
 	ft_lstintclear(&pilea, NULL);
 	ft_lstintclear(&pileb, NULL);
 	return (0);

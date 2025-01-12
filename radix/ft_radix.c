@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h>
 
 void	ft_radix(t_listint **pilea, t_listint **pileb, int shift)
 {
