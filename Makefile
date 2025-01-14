@@ -34,7 +34,8 @@ main.c\
 print_both_lstint.c\
 print_lst_str.c\
 print_lstint.c\
-ft_clearbothlists.c
+ft_clearbothlists.c\
+ft_clear_and_exit.c
 
 OBJS = $(SRCS:.c=.o)
 

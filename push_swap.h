@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 00:11:46 by jlaineb           #+#    #+#             */
-/*   Updated: 2025/01/12 21:31:06 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/01/14 21:58:30 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,5 +61,6 @@ t_listint		**ft_sort3_v5(t_listint **pilea);
 void			ft_sort5(t_listint **pilea, t_listint **pileb);
 int				ft_parse(t_listint **pilea, int argc, char **argv);
 void			ft_clearbothlist(t_listint **pilea, t_listint **pileb);
+void			ft_clear_and_exit(t_listint **pilea, t_listint **pileb);
 
 #endif

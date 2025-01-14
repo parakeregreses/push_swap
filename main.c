@@ -6,7 +6,7 @@
 /*   By: jlaineb <jlaineb@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/04 00:48:18 by jlaineb           #+#    #+#             */
-/*   Updated: 2025/01/12 22:26:51 by jlaineb          ###   ########.fr       */
+/*   Updated: 2025/01/14 22:06:59 by jlaineb          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ int	main(int argc, char **argv)
 		return (0);
 	pilea = ft_lstintnew(atoi(argv[1]));
 	if (!pilea)
-		return (0);
+		ft_clear_and_exit(&pilea, NULL);
 	if (ft_parse(&pilea, argc, argv) == 0)
 		return (0);
 	pileb = NULL;
