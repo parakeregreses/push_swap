@@ -22,20 +22,22 @@ int	main(int argc, char **argv)
 	if (argc < 4)
 		return (0);
 	pilea = ft_lstintnew(atoi(argv[1]));
+	if (!pilea)
+		return (0);
 	if (ft_parse(&pilea, argc, argv) == 0)
 		return (0);
 	pileb = NULL;
-	ft_normalisation(&pilea);
+	if (ft_normalisation(&pilea) == 0)
+	{
+		ft_clearbothlist(&pilea, &pileb);
+		return (0);
+	}
 	if (argc == 6)
 		ft_sort5(&pilea, &pileb);
 	if (argc == 4)
 		ft_sort3(&pilea);
 	i = 0;
 	while (!ft_is_sorted(pilea))
-	{
-		ft_radix(&pilea, &pileb, i);
-		i++;
-	}
-	ft_lstintclear(&pilea, NULL);
-	ft_lstintclear(&pileb, NULL);
+		ft_radix(&pilea, &pileb, i++);
+	ft_clearbothlist(&pilea, &pileb);
 }

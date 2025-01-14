@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-void	ft_normalisation(t_listint **pile)
+int	ft_normalisation(t_listint **pile)
 {
 	int	elem;
 	int	sizepile;
@@ -22,6 +22,8 @@ void	ft_normalisation(t_listint **pile)
 	elem = 0;
 	sizepile = ft_lstintsize(*pile);
 	tabint = malloc(sizeof(int) * sizepile);
+	if (!tabint)
+		return (0);
 	adr_tabint = &tabint;
 	while (elem < sizepile)
 	{
@@ -29,4 +31,5 @@ void	ft_normalisation(t_listint **pile)
 		elem++;
 	}
 	free(tabint);
+	return (1);
 }

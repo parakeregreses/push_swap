@@ -54,11 +54,12 @@ void			ft_radix2(t_listint **pileb, t_listint **pilea, int shift);
 int				ft_findmax(t_listint *pilea);
 int				ft_findmin_not_normal(t_listint *pilea, int *tabint, int elem);
 t_listint		*ft_normal(t_listint **pile, int **tabint, int j, int size);
-void			ft_normalisation(t_listint **pile);
+int				ft_normalisation(t_listint **pile);
 int				ft_is_in_tab(int number, int *tabint, int n);
 void			ft_sort3(t_listint **pilea);
 t_listint		**ft_sort3_v5(t_listint **pilea);
 void			ft_sort5(t_listint **pilea, t_listint **pileb);
 int				ft_parse(t_listint **pilea, int argc, char **argv);
+void			ft_clearbothlist(t_listint **pilea, t_listint **pileb);
 
 #endif

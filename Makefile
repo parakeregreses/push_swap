@@ -33,7 +33,8 @@ is_in_lstint.c\
 main.c\
 print_both_lstint.c\
 print_lst_str.c\
-print_lstint.c
+print_lstint.c\
+ft_clearbothlists.c
 
 OBJS = $(SRCS:.c=.o)
 
