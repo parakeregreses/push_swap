@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include "libft.h"
 
 int	ft_ps_parsing(char *s, t_listint *lst)
 {

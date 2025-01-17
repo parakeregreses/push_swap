@@ -31,9 +31,6 @@ ft_sort5.c\
 ft_ss.c\
 is_in_lstint.c\
 main.c\
-print_both_lstint.c\
-print_lst_str.c\
-print_lstint.c\
 ft_clearbothlists.c\
 ft_clear_and_exit.c
 
@@ -42,6 +39,10 @@ OBJS = $(SRCS:.c=.o)
 INCLUDE = push_swap.h
 
 NAME = push_swap
+
+LIBRARY = libft/libft.a
+
+MAKELIB = make -C ./libft
 
 CC = cc
 
@@ -52,14 +53,19 @@ all : $(NAME)
 .c.o:
 	$(CC) $(FLAGS) -c $< -o $(<:.c=.o)
 
-$(NAME) : $(OBJS) $(INCLUDE)
-	$(CC) $(FLAGS) -o $(NAME) $(OBJS) libft.a
+$(NAME) : $(OBJS) $(INCLUDE) $(LIBRARY)
+	$(CC) $(FLAGS) -o $(NAME) $(OBJS) $(LIBRARY)
+
+$(LIBRARY) :
+	$(MAKELIB)
 
 clean : 
 	rm -rf $(OBJS)
+	$(MAKELIB) clean
 
 fclean : clean
 	rm -rf $(NAME)
+	$(MAKELIB) fclean
 
 re : fclean all
 
